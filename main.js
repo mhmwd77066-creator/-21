@@ -386,6 +386,11 @@ function exportToExcel() {
     const sales = JSON.parse(localStorage.getItem('0utfitSales')) || [];
     if(sales.length === 0) return alert("لا توجد بيانات مبيعات لتصديرها!");
     const ws = XLSX.utils.json_to_sheet(sales);
+    document.addEventListener('DOMContentLoaded', function () {
+    if (typeof refreshUI === 'function') {
+        refreshUI();
+    }
+});
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Sales");
     XLSX.writeFile(wb, "Ebn_El_Haj_Monthly_Report.xlsx");
