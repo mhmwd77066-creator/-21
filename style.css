@@ -1,4 +1,4 @@
-/* الألوان الأساسية - براند Outfit / البوب */
+/* الألوان الأساسية - براند Outfit */
 :root {
     --pop-blue: #1a365d;
     --pop-cream: #fdfaf5;
@@ -62,6 +62,13 @@ body {
     font-size: 1.2rem;
 }
 
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
 /* المدخلات والقوائم */
 input, select { 
     width: 100%; 
@@ -114,12 +121,14 @@ button:active {
 .summary-bar { 
     display: flex; 
     justify-content: space-around; 
+    flex-wrap: wrap;
+    gap: 15px;
     background: var(--pop-blue); 
     color: white; 
     padding: 20px; 
     border-radius: 12px; 
     margin-bottom: 25px;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     box-shadow: 0 4px 6px rgba(0,0,0,0.08);
 }
 
@@ -127,6 +136,8 @@ button:active {
     display: flex;
     align-items: center;
     gap: 8px;
+    padding: 8px 14px;
+    border-radius: 8px;
 }
 
 .profit-highlight { color: var(--success); font-weight: bold; }
@@ -136,7 +147,7 @@ button:active {
     background: white; 
     margin-top: 20px; 
     border-radius: 12px; 
-    overflow: hidden; 
+    overflow-x: auto; 
     box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
 }
 
@@ -158,13 +169,19 @@ td[contenteditable="true"]:hover {
     cursor: pointer;
 }
 
+#inventoryTable button {
+    width: auto;
+    border: none;
+    cursor: pointer;
+}
+
 /* سجل الأيام والعمليات */
 .day-card {
     margin-bottom: 15px; 
     border: 1px solid #e2e8f0; 
     background: #fff; 
     border-radius: 8px;
-    overflow: hidden;
+    overflow-x: auto;
 }
 
 .day-card button {
@@ -191,7 +208,7 @@ td[contenteditable="true"]:hover {
     margin-right: 5px;
 }
 
-/* الأكشن (الأزرار العلوية) */
+/* الأكشن (الأزرار العلوية والسفلية) */
 .actions {
     margin-bottom: 20px;
 }
@@ -204,7 +221,9 @@ td[contenteditable="true"]:hover {
 @media (max-width: 600px) {
     body { padding: 10px; }
     .dashboard-grid { flex-direction: column; }
-    .summary-bar { flex-direction: column; text-align: center; gap: 12px; }
-    .actions { grid-template-columns: 1fr !important; }
+    .summary-bar { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+    .summary-item { justify-content: center; width: 100%; }
+    .actions { flex-direction: column; }
+    .top-controls button { width: 100% !important; }
     .archive-item { flex-direction: column; gap: 10px; text-align: center; }
 }
